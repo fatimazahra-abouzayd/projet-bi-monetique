@@ -1,0 +1,25 @@
+# Docker Compose : décrit les "boîtes" (conteneurs) à lancer pour le projet.
+# Commande : docker compose up -d      (lance en arrière-plan)
+#            docker compose down       (arrête)
+services:
+  postgres:
+    image: postgres:17                 # PostgreSQL version 17, déjà installé dans la boîte
+    container_name: monetique_postgres
+    environment:                       # identifiants de la base (lus depuis le fichier .env)
+      POSTGRES_USER: ${POSTGRES_USER:-bi}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-bi_password}
+      POSTGRES_DB: ${POSTGRES_DB:-monetique}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"  # rend la base accessible depuis votre PC (Power BI, Python...)
+    volumes:
+      - pgdata:/var/lib/postgresql/data              # les données survivent à l'arrêt de la boîte
+      - ./warehouse/init:/docker-entrypoint-initdb.d:ro  # scripts SQL exécutés au 1er démarrage
+    healthcheck:                       # Docker vérifie que la base est prête
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-bi} -d ${POSTGRES_DB:-monetique}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+volumes:
+  pgdata:
