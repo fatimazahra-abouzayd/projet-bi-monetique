@@ -1,0 +1,15 @@
+# Comment dbt se connecte à PostgreSQL.
+# Les valeurs viennent des variables d'environnement (comme le fichier .env) ;
+# sinon, les valeurs par défaut de l'environnement local Docker sont utilisées.
+monetique:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: "{{ env_var('POSTGRES_HOST', 'localhost') }}"
+      port: "{{ env_var('POSTGRES_PORT', '5432') | int }}"
+      user: "{{ env_var('POSTGRES_USER', 'bi') }}"
+      password: "{{ env_var('POSTGRES_PASSWORD', 'bi_password') }}"
+      dbname: "{{ env_var('POSTGRES_DB', 'monetique') }}"
+      schema: analytics
+      threads: 4

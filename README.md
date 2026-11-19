@@ -23,7 +23,7 @@ Générateur Python ─► PostgreSQL ─► dbt (modèle en étoile) ─┬─�
 ## Avancement
 - [x] Étape 1 — Générateur de données monétiques synthétiques
 - [x] Étape 2 — Entrepôt de données PostgreSQL (couche raw) + Docker Compose
-- [ ] Étape 3 — Transformations dbt & modèle en étoile
+- [x] Étape 3 — Transformations dbt & modèle en étoile (9 modèles staging, 7 marts, 29 tests)
 - [ ] Étape 4 — Tableaux de bord Power BI
 - [ ] Étape 5 — Détection de fraude (Machine Learning)
 - [ ] Étape 6 — Assistant IA Text-to-SQL
@@ -36,7 +36,7 @@ data/raw/             CSV générés (non versionnés)
 warehouse/init/       Scripts SQL de création de la base (schéma raw)
 scripts/              Chargement des CSV dans PostgreSQL
 docker-compose.yml    Services Docker (PostgreSQL, puis API, web...)
-dbt/                  (à venir) Transformations & modèle en étoile
+dbt/                  Transformations dbt : staging (nettoyage) et marts (modèle en étoile)
 powerbi/              (à venir) Tableaux de bord
 ml/                   (à venir) Détection de fraude
 api/  web/            (à venir) API FastAPI + application React
@@ -58,7 +58,36 @@ python generator/generate_data.py   # écrit les CSV dans data/raw/
 copy .env.example .env              # Linux/Mac : cp .env.example .env
 docker compose up -d
 python scripts/load_raw.py
+
+# 4. Transformer avec dbt (staging + modèle en étoile) et tester
+cd dbt
+dbt run                             # construit les schémas staging et marts
+dbt test                            # 29 tests de qualité
+dbt docs generate && dbt docs serve # documentation + lineage graph
 ```
+
+## Modèle en étoile (`marts`)
+```
+                 dim_date
+                     │
+dim_client ─── fct_transactions ─── dim_commercant
+                     │
+     dim_carte ──────┼────── dim_code_reponse
+                     │
+                dim_terminal
+```
+| Table | Grain | Lignes |
+|---|---|---|
+| `fct_transactions` | 1 ligne par transaction (montant, approuvée, fraude) | ~300 000 |
+| `dim_date` | 1 ligne par jour (mois, jour de semaine, week-end, fin de mois) | 365 |
+| `dim_client` | 1 ligne par client (âge, tranche d'âge, segment, banque) | 5 000 |
+| `dim_carte` | 1 ligne par carte (réseau, gamme, plafonds, banque émettrice) | ~6 000 |
+| `dim_commercant` | 1 ligne par commerçant (catégorie MCC, ville, banque acquéreur) | 1 500 |
+| `dim_terminal` | 1 ligne par GAB / TPE (modèle, géolocalisation) | ~2 270 |
+| `dim_code_reponse` | 1 ligne par code ISO 8583 | 10 |
+
+Tests dbt : unicité et non-nullité des clés, intégrité référentielle fait ➜ dimensions,
+valeurs acceptées (canal, type de terminal) et règle métier (montant strictement positif).
 
 ## Les données générées (`data/raw/`)
 | Fichier | Contenu |

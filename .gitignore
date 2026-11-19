@@ -3,3 +3,10 @@ __pycache__/
 data/raw/*.csv
 *.pyc
 .env
+
+# dbt
+dbt/target/
+dbt/logs/
+dbt/dbt_packages/
+logs/
+dbt/.user.yml

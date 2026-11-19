@@ -1,0 +1,96 @@
+# Documentation + tests de qualité du modèle en étoile.
+# dbt test vérifie chaque règle ; une règle cassée = un test en échec (FAIL).
+version: 2
+
+models:
+  - name: fct_transactions
+    description: "Table de faits : une ligne par transaction (demande d'autorisation)."
+    columns:
+      - name: transaction_id
+        description: "Identifiant unique de la transaction"
+        data_tests: [unique, not_null]
+      - name: date_key
+        description: "Clé vers dim_date (format AAAAMMJJ)"
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: {to: ref('dim_date'), field: date_key}
+      - name: carte_id
+        description: "Clé vers dim_carte"
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: {to: ref('dim_carte'), field: carte_id}
+      - name: client_id
+        description: "Clé vers dim_client"
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: {to: ref('dim_client'), field: client_id}
+      - name: commercant_id
+        description: "Clé vers dim_commercant (vide pour les retraits GAB et les paiements à l'étranger)"
+        data_tests:
+          - relationships:
+              arguments: {to: ref('dim_commercant'), field: commercant_id}
+      - name: terminal_id
+        description: "Clé vers dim_terminal (vide pour l'e-commerce et les paiements à l'étranger)"
+        data_tests:
+          - relationships:
+              arguments: {to: ref('dim_terminal'), field: terminal_id}
+      - name: code_reponse
+        description: "Clé vers dim_code_reponse"
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: {to: ref('dim_code_reponse'), field: code_reponse}
+      - name: canal
+        description: "TPE, GAB ou E-COMMERCE"
+        data_tests:
+          - accepted_values:
+              arguments: {values: ['TPE', 'GAB', 'E-COMMERCE']}
+      - name: montant
+        description: "Montant demandé en MAD"
+        data_tests: [not_null]
+      - name: est_fraude
+        description: "Vrai si la transaction a été déclarée frauduleuse après coup"
+        data_tests: [not_null]
+
+  - name: dim_date
+    description: "Calendrier : une ligne par jour de la période."
+    columns:
+      - name: date_key
+        data_tests: [unique, not_null]
+
+  - name: dim_client
+    description: "Clients porteurs de carte (âge calculé au 31/10/2026)."
+    columns:
+      - name: client_id
+        data_tests: [unique, not_null]
+
+  - name: dim_carte
+    description: "Cartes bancaires avec leur banque émettrice."
+    columns:
+      - name: carte_id
+        data_tests: [unique, not_null]
+
+  - name: dim_commercant
+    description: "Commerçants avec leur catégorie (MCC) et leur banque acquéreur."
+    columns:
+      - name: commercant_id
+        data_tests: [unique, not_null]
+
+  - name: dim_terminal
+    description: "Terminaux GAB et TPE géolocalisés."
+    columns:
+      - name: terminal_id
+        data_tests: [unique, not_null]
+      - name: type_terminal
+        data_tests:
+          - accepted_values:
+              arguments: {values: ['GAB', 'TPE']}
+
+  - name: dim_code_reponse
+    description: "Codes réponse ISO 8583."
+    columns:
+      - name: code_reponse
+        data_tests: [unique, not_null]

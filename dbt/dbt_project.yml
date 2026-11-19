@@ -1,0 +1,26 @@
+# Fichier principal du projet dbt : la « fiche d'identité » du projet.
+name: monetique
+version: "1.0.0"
+
+# Nom du profil de connexion à utiliser (défini dans profiles.yml)
+profile: monetique
+
+# Où dbt trouve chaque type de fichier
+model-paths: ["models"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+seed-paths: ["seeds"]
+
+# Dossiers créés par dbt (ignorés par Git)
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+
+# Comment construire les modèles de chaque dossier
+models:
+  monetique:
+    staging:              # étage 2 : données nettoyées
+      +schema: staging
+      +materialized: view # une vue = une "recette" recalculée à chaque lecture (léger)
+    marts:                # étage 3 : modèle en étoile pour Power BI
+      +schema: marts
+      +materialized: table # une table = le "plat" déjà cuisiné et stocké (rapide à lire)

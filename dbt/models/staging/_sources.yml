@@ -1,0 +1,27 @@
+# Les "sources" : on déclare à dbt où se trouvent les données brutes (schéma raw).
+# Dans les modèles, on les appelle avec {{ source('raw', 'nom_table') }}.
+version: 2
+
+sources:
+  - name: raw
+    description: "Données brutes chargées depuis les CSV par scripts/load_raw.py"
+    schema: raw
+    tables:
+      - name: banques
+        description: "Banques fictives (émettrices et acquéreurs)"
+      - name: mcc
+        description: "Catégories de commerçants (Merchant Category Codes)"
+      - name: codes_reponse
+        description: "Codes réponse ISO 8583 (00 = approuvée...)"
+      - name: clients
+        description: "Clients porteurs de carte"
+      - name: cartes
+        description: "Cartes bancaires (Visa / Mastercard)"
+      - name: commercants
+        description: "Commerçants affiliés"
+      - name: terminaux
+        description: "Terminaux : GAB (retraits) et TPE (paiements en magasin)"
+      - name: transactions
+        description: "Une ligne par demande d'autorisation (acceptée ou refusée)"
+      - name: declarations_fraude
+        description: "Fraudes déclarées après coup (réclamation porteur, monitoring)"
