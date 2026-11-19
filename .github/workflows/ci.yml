@@ -1,0 +1,69 @@
+# CI (intégration continue) : à chaque push ou pull request sur main,
+# GitHub reconstruit tout le pipeline de zéro et vérifie que tout fonctionne.
+name: CI - pipeline de données
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:        # permet aussi de lancer la CI à la main depuis GitHub
+
+jobs:
+  pipeline:
+    name: Générer, charger, transformer et tester
+    runs-on: ubuntu-latest
+
+    # Une base PostgreSQL jetable, créée juste pour ce test
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: bi
+          POSTGRES_PASSWORD: bi_password
+          POSTGRES_DB: monetique
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U bi -d monetique"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    env:
+      POSTGRES_HOST: localhost
+      POSTGRES_PORT: "5432"
+      POSTGRES_USER: bi
+      POSTGRES_PASSWORD: bi_password
+      POSTGRES_DB: monetique
+
+    steps:
+      - name: 1. Récupérer le code
+        uses: actions/checkout@v4
+
+      - name: 2. Installer Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: 3. Installer les dépendances
+        run: pip install -r requirements.txt
+
+      - name: 4. Générer un petit jeu de données (rapide)
+        run: python generator/generate_data.py --transactions 30000 --clients 1000 --commercants 300 --gab 80
+
+      - name: 5. Créer le schéma raw
+        run: psql -h localhost -U bi -d monetique -v ON_ERROR_STOP=1 -f warehouse/init/01_raw_schema.sql
+        env:
+          PGPASSWORD: bi_password
+
+      - name: 6. Charger les CSV dans PostgreSQL
+        run: python scripts/load_raw.py
+
+      - name: 7. Vérifier la connexion dbt
+        working-directory: dbt
+        run: dbt debug
+
+      - name: 8. Construire et tester le modèle en étoile (dbt build)
+        working-directory: dbt
+        run: dbt build

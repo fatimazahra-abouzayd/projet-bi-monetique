@@ -1,5 +1,7 @@
 # Plateforme BI Monétique & Détection de Fraude
 
+[![CI - pipeline de données](https://github.com/fatimazahra-abouzayd/projet-bi-monetique/actions/workflows/ci.yml/badge.svg)](https://github.com/fatimazahra-abouzayd/projet-bi-monetique/actions/workflows/ci.yml)
+
 Projet de Business Intelligence de bout en bout sur des données monétiques (cartes bancaires, GAB, TPE, e-commerce) :
 de la donnée brute jusqu'aux tableaux de bord Power BI, avec de l'IA pour la détection de fraude et un assistant en langage naturel.
 
@@ -40,7 +42,7 @@ dbt/                  Transformations dbt : staging (nettoyage) et marts (modèl
 powerbi/              (à venir) Tableaux de bord
 ml/                   (à venir) Détection de fraude
 api/  web/            (à venir) API FastAPI + application React
-.github/workflows/    (à venir) CI GitHub Actions
+.github/workflows/    CI GitHub Actions : génère, charge, puis dbt build à chaque push
 ```
 
 ## Démarrage rapide
