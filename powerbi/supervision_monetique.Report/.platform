@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "supervision_monetique"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "df998f4a-68fe-4066-b388-f6bad6bae506"
+  }
+}

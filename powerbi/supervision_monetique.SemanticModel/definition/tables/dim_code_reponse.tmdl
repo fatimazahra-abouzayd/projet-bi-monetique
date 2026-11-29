@@ -1,0 +1,57 @@
+table dim_code_reponse
+	lineageTag: 59e81385-52c5-43f3-afe8-8b0a896f83d7
+
+	column code_reponse
+		dataType: string
+		lineageTag: f16ee095-804e-408b-bea8-aae7eceb729a
+		summarizeBy: none
+		sourceColumn: code_reponse
+
+		annotation SummarizationSetBy = Automatic
+
+	column libelle_reponse
+		dataType: string
+		lineageTag: 371bd71f-c5bb-4e72-a53e-5a012270042a
+		summarizeBy: none
+		sourceColumn: libelle_reponse
+
+		annotation SummarizationSetBy = Automatic
+
+	column categorie_reponse
+		dataType: string
+		lineageTag: 5c46b95b-6762-4601-8a0a-a4f0ef0deb67
+		summarizeBy: none
+		sourceColumn: categorie_reponse
+
+		annotation SummarizationSetBy = Automatic
+
+	column famille_reponse
+		dataType: string
+		lineageTag: 88848855-a33e-4b86-960b-b797541f0083
+		summarizeBy: none
+		sourceColumn: famille_reponse
+
+		annotation SummarizationSetBy = Automatic
+
+	column est_approuvee
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 6f4f1dce-7d8e-4861-9833-c4234b8489ce
+		summarizeBy: none
+		sourceColumn: est_approuvee
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_code_reponse = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "monetique"),
+				    marts_dim_code_reponse = Source{[Schema="marts",Item="dim_code_reponse"]}[Data]
+				in
+				    marts_dim_code_reponse
+
+	changedProperty = Name
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,135 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "a4bbb6d13dc431650efb",
+  "position": {
+    "x": 1162,
+    "y": 272,
+    "z": 7000,
+    "height": 440,
+    "width": 726,
+    "tabOrder": 7000
+  },
+  "visual": {
+    "visualType": "donutChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fct_transactions"
+                    }
+                  },
+                  "Property": "canal"
+                }
+              },
+              "queryRef": "fct_transactions.canal",
+              "nativeQueryRef": "canal",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fct_transactions"
+                    }
+                  },
+                  "Property": "Montant total"
+                }
+              },
+              "queryRef": "fct_transactions.Montant total",
+              "nativeQueryRef": "Montant total"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "fct_transactions"
+                  }
+                },
+                "Property": "Montant total"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Répartition par canal'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "891fb9e4e994e72acdc8",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fct_transactions"
+              }
+            },
+            "Property": "canal"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "2cafdf9068c4605d0682",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fct_transactions"
+              }
+            },
+            "Property": "Montant total"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

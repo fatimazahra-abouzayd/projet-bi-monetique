@@ -1,0 +1,74 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "f1ee7e337442d136ce4e",
+  "position": {
+    "x": 406.4,
+    "y": 128,
+    "z": 2000,
+    "height": 128,
+    "width": 358.4,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fct_transactions"
+                    }
+                  },
+                  "Property": "Montant total"
+                }
+              },
+              "queryRef": "fct_transactions.Montant total",
+              "nativeQueryRef": "Montant total"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "fct_transactions"
+                  }
+                },
+                "Property": "Montant total"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "cc0a45c316c8a787040e",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fct_transactions"
+              }
+            },
+            "Property": "Montant total"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

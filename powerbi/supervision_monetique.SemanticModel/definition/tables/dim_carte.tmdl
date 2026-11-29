@@ -1,0 +1,130 @@
+table dim_carte
+	lineageTag: 1400c349-9ed3-459a-8591-ee9b6429d5b7
+
+	column carte_id
+		dataType: string
+		lineageTag: 36f6c900-7d0a-49d7-9ce0-d70d53dc95b2
+		summarizeBy: none
+		sourceColumn: carte_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column numero_masque
+		dataType: string
+		lineageTag: cba9f707-2b12-4c28-9fe7-f18e94c2546a
+		summarizeBy: none
+		sourceColumn: numero_masque
+
+		annotation SummarizationSetBy = Automatic
+
+	column client_id
+		dataType: string
+		lineageTag: 045892d2-83dc-4725-850a-b9ad08a5ac35
+		summarizeBy: none
+		sourceColumn: client_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column reseau
+		dataType: string
+		lineageTag: e84c225b-23c6-43f1-b3f7-1a0ab95cd62c
+		summarizeBy: none
+		sourceColumn: reseau
+
+		annotation SummarizationSetBy = Automatic
+
+	column gamme
+		dataType: string
+		lineageTag: 8cd5a29c-125b-447b-bfb3-c676bb3e134f
+		summarizeBy: none
+		sourceColumn: gamme
+
+		annotation SummarizationSetBy = Automatic
+
+	column plafond_retrait_jour
+		dataType: int64
+		formatString: 0
+		lineageTag: cb75aa9b-36dd-4209-8d40-47b06a149c20
+		summarizeBy: sum
+		sourceColumn: plafond_retrait_jour
+
+		annotation SummarizationSetBy = Automatic
+
+	column plafond_paiement_mois
+		dataType: int64
+		formatString: 0
+		lineageTag: 9956c270-6f16-4353-bcab-0fe6ab381496
+		summarizeBy: sum
+		sourceColumn: plafond_paiement_mois
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_emission
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: f961815a-007f-42ee-bba5-d1514fae84c4
+		summarizeBy: none
+		sourceColumn: date_emission
+
+		variation Variation
+			isDefault
+			relationship: fc2adfb7-afe3-44cc-85e4-55c3cf27918f
+			defaultHierarchy: LocalDateTable_acbc8c3f-c21b-4263-b563-3b4c822756a9.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column date_expiration
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 2cf0df4f-2e5e-4830-ac9f-2adedf951c79
+		summarizeBy: none
+		sourceColumn: date_expiration
+
+		variation Variation
+			isDefault
+			relationship: 5921815c-ffa5-4b59-beff-d47d41386b99
+			defaultHierarchy: LocalDateTable_8a2a2b05-8324-42ef-9929-f3a348326b65.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column statut_carte
+		dataType: string
+		lineageTag: 2099de43-8405-44c7-aaf5-2098f5a35f56
+		summarizeBy: none
+		sourceColumn: statut_carte
+
+		annotation SummarizationSetBy = Automatic
+
+	column banque_emettrice_id
+		dataType: string
+		lineageTag: ba10ed73-1570-4bff-a702-830f090726a9
+		summarizeBy: none
+		sourceColumn: banque_emettrice_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column banque_emettrice
+		dataType: string
+		lineageTag: 06b4b143-a34f-4212-a7c0-878ca0eeccd9
+		summarizeBy: none
+		sourceColumn: banque_emettrice
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_carte = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "monetique"),
+				    marts_dim_carte = Source{[Schema="marts",Item="dim_carte"]}[Data]
+				in
+				    marts_dim_carte
+
+	changedProperty = Name
+
+	annotation PBI_ResultType = Table
+

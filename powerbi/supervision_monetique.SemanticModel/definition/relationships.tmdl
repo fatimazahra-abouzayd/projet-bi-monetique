@@ -1,0 +1,69 @@
+relationship fc2adfb7-afe3-44cc-85e4-55c3cf27918f
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_carte.date_emission
+	toColumn: LocalDateTable_acbc8c3f-c21b-4263-b563-3b4c822756a9.Date
+
+relationship 5921815c-ffa5-4b59-beff-d47d41386b99
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_carte.date_expiration
+	toColumn: LocalDateTable_8a2a2b05-8324-42ef-9929-f3a348326b65.Date
+
+relationship 233e9c9b-5de3-42f8-9680-1779976fc8f1
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_commercant.date_affiliation
+	toColumn: LocalDateTable_fcdf488f-bd33-4551-9809-c4d11b07e910.Date
+
+relationship dfcaccd6-c6c1-4bf2-8ec3-01290fa7cd32
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_date.date_jour
+	toColumn: LocalDateTable_70f6c583-2399-4dd2-a8c0-757b550f0d99.Date
+
+relationship 44a095c7-e728-41bf-8430-e44f6c08c6eb
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_terminal.date_installation
+	toColumn: LocalDateTable_a9eca482-cd5e-4367-8c12-55aea8beddb7.Date
+
+relationship 4899adc5-824f-4b9e-a1c4-7feda6de6803
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fct_transactions.date_heure
+	toColumn: LocalDateTable_96c9533a-678a-45ae-bd59-eec8667bc759.Date
+
+relationship d1c286c3-2e01-47f1-b247-f6aa4d1d5ce9
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fct_transactions.date_declaration
+	toColumn: LocalDateTable_1cd2a13e-5846-483a-9f7c-34fcff9aab8c.Date
+
+relationship 3979bcb2-0d80-4741-9f6d-05eb023db73c
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_client.date_naissance
+	toColumn: LocalDateTable_0495b46b-2e2a-42eb-8d9e-86ba1ca52b23.Date
+
+relationship c92c5716-91de-4860-a01b-a8980718a4f3
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_client.date_entree_relation
+	toColumn: LocalDateTable_4ccb3d04-3818-4148-87e1-184bdcb5ec03.Date
+
+relationship AutoDetected_4c19c993-5c4f-42e8-b07d-8aa36fd93f55
+	fromColumn: fct_transactions.carte_id
+	toColumn: dim_carte.carte_id
+
+relationship AutoDetected_d48ebd84-207e-49dd-83cf-19900f939e23
+	fromColumn: fct_transactions.client_id
+	toColumn: dim_client.client_id
+
+relationship AutoDetected_f7282f17-089b-4e27-9c57-7f7816b135d0
+	fromColumn: fct_transactions.code_reponse
+	toColumn: dim_code_reponse.code_reponse
+
+relationship AutoDetected_fdb9168d-471e-4784-968e-744cc7978b1b
+	fromColumn: fct_transactions.commercant_id
+	toColumn: dim_commercant.commercant_id
+
+relationship AutoDetected_3eec120f-c8d1-41bf-bf76-b89a9d72620b
+	fromColumn: fct_transactions.date_key
+	toColumn: dim_date.date_key
+
+relationship AutoDetected_fc00864d-33da-4e7d-b5b1-cb82faee83dd
+	fromColumn: fct_transactions.terminal_id
+	toColumn: dim_terminal.terminal_id
+

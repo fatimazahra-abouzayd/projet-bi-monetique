@@ -10,3 +10,8 @@ dbt/logs/
 dbt/dbt_packages/
 logs/
 dbt/.user.yml
+
+# Power BI : on versionne le projet .pbip (texte), pas le .pbix binaire ni les caches locaux
+powerbi/*.pbix
+powerbi/**/.pbi/localSettings.json
+powerbi/**/.pbi/cache.abf

@@ -1,0 +1,253 @@
+table fct_transactions
+	lineageTag: f35c8771-8656-4d8c-82df-a45410b0f67a
+
+	measure 'Nb transactions' = ```
+			COUNTROWS(fct_transactions)
+			
+			```
+		formatString: 0
+		lineageTag: 33882607-7a37-44d1-97d2-a3737ec91bfb
+
+	measure 'Montant total' = ```
+			SUM(fct_transactions[montant_approuve])
+			
+			```
+		lineageTag: 61c15b82-faa6-408e-a4ae-cc8ffd40a965
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Nb fraudes' = ```
+			CALCULATE([Nb transactions], fct_transactions[est_fraude] = TRUE())
+			
+			```
+		formatString: 0
+		lineageTag: 3916b015-d0c8-44fc-8d6c-4fea7a80e8a9
+
+	measure 'Taux d''approbation' = ```
+			DIVIDE(CALCULATE([Nb transactions], fct_transactions[est_approuvee] = TRUE()), [Nb transactions])
+			
+			```
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: 8f6fa403-f3d9-430d-9f50-6600f2c5bafd
+
+	measure 'Panier moyen' = ```
+			DIVIDE([Montant total], CALCULATE([Nb transactions], fct_transactions[est_approuvee] = TRUE()))
+			
+			```
+		formatString: 0
+		lineageTag: 78c46341-403f-43ef-9029-36b1445bccbd
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	column transaction_id
+		dataType: string
+		lineageTag: 382d0a16-5b26-476f-9821-025d1e2a9a4d
+		summarizeBy: none
+		sourceColumn: transaction_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: b699a372-d060-47bf-a804-5520adb79f41
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column carte_id
+		dataType: string
+		lineageTag: 22de1d8a-2768-4f18-9cfe-5057b784617e
+		summarizeBy: none
+		sourceColumn: carte_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column client_id
+		dataType: string
+		lineageTag: 4bccbeb5-3bfb-4ac3-a990-c5edd3b5d907
+		summarizeBy: none
+		sourceColumn: client_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column commercant_id
+		dataType: string
+		lineageTag: 133d08d8-5351-4675-8a34-f5a366e56b74
+		summarizeBy: none
+		sourceColumn: commercant_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column terminal_id
+		dataType: string
+		lineageTag: d863c7b0-0aa4-4d3d-a568-37639ec1a7d7
+		summarizeBy: none
+		sourceColumn: terminal_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column code_reponse
+		dataType: string
+		lineageTag: 0908bb35-7abf-409b-9799-4bbd6dc40d85
+		summarizeBy: none
+		sourceColumn: code_reponse
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_heure
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: e7f696c6-5d46-46d9-b659-b9c82befb1d4
+		summarizeBy: none
+		sourceColumn: date_heure
+
+		variation Variation
+			isDefault
+			relationship: 4899adc5-824f-4b9e-a1c4-7feda6de6803
+			defaultHierarchy: LocalDateTable_96c9533a-678a-45ae-bd59-eec8667bc759.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+	column heure
+		dataType: int64
+		formatString: 0
+		lineageTag: 25409851-8340-4d7f-b697-82838f626841
+		summarizeBy: sum
+		sourceColumn: heure
+
+		annotation SummarizationSetBy = Automatic
+
+	column canal
+		dataType: string
+		lineageTag: 75578f37-a151-4643-83c5-ec2bbc15674d
+		summarizeBy: none
+		sourceColumn: canal
+
+		annotation SummarizationSetBy = Automatic
+
+	column type_transaction
+		dataType: string
+		lineageTag: ce9fd750-860e-4c23-9cfe-d290e36aacc2
+		summarizeBy: none
+		sourceColumn: type_transaction
+
+		annotation SummarizationSetBy = Automatic
+
+	column pays
+		dataType: string
+		lineageTag: fe62d3bb-8b46-4a7d-bd41-3265317e8e70
+		summarizeBy: none
+		sourceColumn: pays
+
+		annotation SummarizationSetBy = Automatic
+
+	column ville_transaction
+		dataType: string
+		lineageTag: 90e1bbde-2cdb-47c6-be16-db4692340593
+		summarizeBy: none
+		sourceColumn: ville_transaction
+
+		annotation SummarizationSetBy = Automatic
+
+	column est_etranger
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 99631efa-e19a-4131-ac4f-a1d1d63bc471
+		summarizeBy: none
+		sourceColumn: est_etranger
+
+		annotation SummarizationSetBy = Automatic
+
+	column devise
+		dataType: string
+		lineageTag: 245486d0-1cc4-4cfe-a7fd-0942b131a1e8
+		summarizeBy: none
+		sourceColumn: devise
+
+		annotation SummarizationSetBy = Automatic
+
+	column montant
+		dataType: double
+		lineageTag: 30fa2445-2f94-48b1-b6de-f46cd138ec37
+		summarizeBy: sum
+		sourceColumn: montant
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column est_approuvee
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 40a376e7-1bb6-4b56-bfae-6800bec878fb
+		summarizeBy: none
+		sourceColumn: est_approuvee
+
+		annotation SummarizationSetBy = Automatic
+
+	column montant_approuve
+		dataType: double
+		lineageTag: 8df4c2cc-c86d-450d-8acf-4bfdc1f49f1e
+		summarizeBy: sum
+		sourceColumn: montant_approuve
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column est_fraude
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: a18c8558-813d-4865-be38-5b07e4cc0517
+		summarizeBy: none
+		sourceColumn: est_fraude
+
+		annotation SummarizationSetBy = Automatic
+
+	column type_fraude
+		dataType: string
+		lineageTag: c71219f3-e87e-4dcc-b513-7f6b26066457
+		summarizeBy: none
+		sourceColumn: type_fraude
+
+		annotation SummarizationSetBy = Automatic
+
+	column mode_detection
+		dataType: string
+		lineageTag: 3e0ab836-720e-428a-85c0-e8d0a63b00c2
+		summarizeBy: none
+		sourceColumn: mode_detection
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_declaration
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 74f92a8d-a900-4140-838f-9bb3fa5680ba
+		summarizeBy: none
+		sourceColumn: date_declaration
+
+		variation Variation
+			isDefault
+			relationship: d1c286c3-2e01-47f1-b247-f6aa4d1d5ce9
+			defaultHierarchy: LocalDateTable_1cd2a13e-5846-483a-9f7c-34fcff9aab8c.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition fct_transactions = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "monetique"),
+				    marts_fct_transactions = Source{[Schema="marts",Item="fct_transactions"]}[Data]
+				in
+				    marts_fct_transactions
+
+	changedProperty = Name
+
+	annotation PBI_ResultType = Table
+

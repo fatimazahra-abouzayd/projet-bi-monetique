@@ -1,0 +1,97 @@
+table dim_commercant
+	lineageTag: 4b81ca03-9aee-4f85-ac93-97c88acdc578
+
+	column commercant_id
+		dataType: string
+		lineageTag: 37b6c3a5-1a2f-4ad2-a86d-f4aab0ef39c0
+		summarizeBy: none
+		sourceColumn: commercant_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column raison_sociale
+		dataType: string
+		lineageTag: dd8910bb-c409-427a-8e1b-f1d1db6189c5
+		summarizeBy: none
+		sourceColumn: raison_sociale
+
+		annotation SummarizationSetBy = Automatic
+
+	column mcc
+		dataType: string
+		lineageTag: 48f522c8-311d-4b23-8303-33cfebfa0d49
+		summarizeBy: none
+		sourceColumn: mcc
+
+		annotation SummarizationSetBy = Automatic
+
+	column categorie_commercant
+		dataType: string
+		lineageTag: 58710384-8539-463b-aea0-02b03f1f79a9
+		summarizeBy: none
+		sourceColumn: categorie_commercant
+
+		annotation SummarizationSetBy = Automatic
+
+	column ville_commercant
+		dataType: string
+		lineageTag: ffa3a23f-05f6-4e0d-bc39-b5687257268b
+		summarizeBy: none
+		sourceColumn: ville_commercant
+
+		annotation SummarizationSetBy = Automatic
+
+	column est_ecommerce
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 3ccd9164-889f-48ea-9b36-f2b72ec4ff1c
+		summarizeBy: none
+		sourceColumn: est_ecommerce
+
+		annotation SummarizationSetBy = Automatic
+
+	column banque_acquereur_id
+		dataType: string
+		lineageTag: aab23ba9-d885-49fe-afca-a475f1b0598a
+		summarizeBy: none
+		sourceColumn: banque_acquereur_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column banque_acquereur
+		dataType: string
+		lineageTag: 9fd4ed09-21eb-48dc-9fd2-0a56742c40cd
+		summarizeBy: none
+		sourceColumn: banque_acquereur
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_affiliation
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: e4a07f38-b512-4207-8e1a-d0d61b369eb8
+		summarizeBy: none
+		sourceColumn: date_affiliation
+
+		variation Variation
+			isDefault
+			relationship: 233e9c9b-5de3-42f8-9680-1779976fc8f1
+			defaultHierarchy: LocalDateTable_fcdf488f-bd33-4551-9809-c4d11b07e910.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition dim_commercant = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "monetique"),
+				    marts_dim_commercant = Source{[Schema="marts",Item="dim_commercant"]}[Data]
+				in
+				    marts_dim_commercant
+
+	changedProperty = Name
+
+	annotation PBI_ResultType = Table
+

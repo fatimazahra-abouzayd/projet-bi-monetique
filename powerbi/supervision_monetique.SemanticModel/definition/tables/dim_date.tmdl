@@ -1,0 +1,128 @@
+table dim_date
+	lineageTag: f1d15c73-656f-4a86-a264-76c9f02bb861
+
+	column date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 6e9e8741-a8ba-40d8-8b04-72e4e690cd05
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_jour
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 30631c1a-75b4-4ccd-84c7-584f87b742ba
+		summarizeBy: none
+		sourceColumn: date_jour
+
+		variation Variation
+			isDefault
+			relationship: dfcaccd6-c6c1-4bf2-8ec3-01290fa7cd32
+			defaultHierarchy: LocalDateTable_70f6c583-2399-4dd2-a8c0-757b550f0d99.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column annee
+		dataType: int64
+		formatString: 0
+		lineageTag: 6ee47426-c0f9-45b5-9e03-fd6530e449b3
+		summarizeBy: sum
+		sourceColumn: annee
+
+		annotation SummarizationSetBy = Automatic
+
+	column trimestre
+		dataType: int64
+		formatString: 0
+		lineageTag: 2bc473d2-3f79-4192-9013-2b7d71563e10
+		summarizeBy: sum
+		sourceColumn: trimestre
+
+		annotation SummarizationSetBy = Automatic
+
+	column mois
+		dataType: int64
+		formatString: 0
+		lineageTag: 6f27ad15-ed25-49cb-9596-0bfcd52c851c
+		summarizeBy: sum
+		sourceColumn: mois
+
+		annotation SummarizationSetBy = Automatic
+
+	column nom_mois
+		dataType: string
+		lineageTag: f515ff26-831b-47de-9b5a-2fd2097ffa55
+		summarizeBy: none
+		sourceColumn: nom_mois
+
+		annotation SummarizationSetBy = Automatic
+
+	column annee_mois
+		dataType: string
+		lineageTag: a8d55a22-f74a-4aa0-a00d-1583a4fb410a
+		summarizeBy: none
+		sourceColumn: annee_mois
+
+		annotation SummarizationSetBy = Automatic
+
+	column jour_du_mois
+		dataType: int64
+		formatString: 0
+		lineageTag: 71a54637-3e84-4c91-92e1-1ba962b6d42a
+		summarizeBy: sum
+		sourceColumn: jour_du_mois
+
+		annotation SummarizationSetBy = Automatic
+
+	column jour_semaine
+		dataType: int64
+		formatString: 0
+		lineageTag: 7e79f13e-b6dd-4ad8-99c3-a02afd58bebf
+		summarizeBy: sum
+		sourceColumn: jour_semaine
+
+		annotation SummarizationSetBy = Automatic
+
+	column nom_jour
+		dataType: string
+		lineageTag: 636c4cce-1336-4633-9c32-15aadaaa8fc7
+		summarizeBy: none
+		sourceColumn: nom_jour
+
+		annotation SummarizationSetBy = Automatic
+
+	column est_weekend
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 4d71f3ff-09f4-42a0-978c-035b786b4b7a
+		summarizeBy: none
+		sourceColumn: est_weekend
+
+		annotation SummarizationSetBy = Automatic
+
+	column est_fin_de_mois
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 76accaae-0326-4fe7-8c00-9292a539fd12
+		summarizeBy: none
+		sourceColumn: est_fin_de_mois
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_date = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "monetique"),
+				    marts_dim_date = Source{[Schema="marts",Item="dim_date"]}[Data]
+				in
+				    marts_dim_date
+
+	changedProperty = Name
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,113 @@
+table dim_client
+	lineageTag: 6b9bbd8a-cf27-4ef7-bd30-68d44640205a
+
+	column client_id
+		dataType: string
+		lineageTag: 4e545728-0b45-4ff1-be71-cf42f3f9d0d4
+		summarizeBy: none
+		sourceColumn: client_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column sexe
+		dataType: string
+		lineageTag: 7d5cd73c-37c3-44b9-8a81-57ce92663d01
+		summarizeBy: none
+		sourceColumn: sexe
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_naissance
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 9cc91c78-359f-4080-8f57-792669f0cb3f
+		summarizeBy: none
+		sourceColumn: date_naissance
+
+		variation Variation
+			isDefault
+			relationship: 3979bcb2-0d80-4741-9f6d-05eb023db73c
+			defaultHierarchy: LocalDateTable_0495b46b-2e2a-42eb-8d9e-86ba1ca52b23.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column age
+		dataType: int64
+		formatString: 0
+		lineageTag: 971cc592-d38d-4008-8b61-f9873a3065b1
+		summarizeBy: sum
+		sourceColumn: age
+
+		annotation SummarizationSetBy = Automatic
+
+	column tranche_age
+		dataType: string
+		lineageTag: f8b4f326-d4bc-4e79-9ddf-9f918a53c6bf
+		summarizeBy: none
+		sourceColumn: tranche_age
+
+		annotation SummarizationSetBy = Automatic
+
+	column ville_client
+		dataType: string
+		lineageTag: f65a7ac4-a480-4ace-bde4-49e80d7bd7be
+		summarizeBy: none
+		sourceColumn: ville_client
+
+		annotation SummarizationSetBy = Automatic
+
+	column segment
+		dataType: string
+		lineageTag: 26a7a660-54ed-41ea-80af-2084e9fba556
+		summarizeBy: none
+		sourceColumn: segment
+
+		annotation SummarizationSetBy = Automatic
+
+	column banque_id
+		dataType: string
+		lineageTag: d75e2af6-2caf-430d-a22f-85097a14bea1
+		summarizeBy: none
+		sourceColumn: banque_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column nom_banque
+		dataType: string
+		lineageTag: b8bb1a20-01b3-4d64-96ba-a6f491bc5c8e
+		summarizeBy: none
+		sourceColumn: nom_banque
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_entree_relation
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 85be9584-bb56-437c-bfc4-fbb47c2377df
+		summarizeBy: none
+		sourceColumn: date_entree_relation
+
+		variation Variation
+			isDefault
+			relationship: c92c5716-91de-4860-a01b-a8980718a4f3
+			defaultHierarchy: LocalDateTable_4ccb3d04-3818-4148-87e1-184bdcb5ec03.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition dim_client = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "monetique"),
+				    marts_dim_client = Source{[Schema="marts",Item="dim_client"]}[Data]
+				in
+				    marts_dim_client
+
+	changedProperty = Name
+
+	annotation PBI_ResultType = Table
+

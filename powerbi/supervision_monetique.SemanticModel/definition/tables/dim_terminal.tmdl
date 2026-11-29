@@ -1,0 +1,108 @@
+table dim_terminal
+	lineageTag: eb89b493-e310-43fa-a43a-45440a5f9083
+
+	column terminal_id
+		dataType: string
+		lineageTag: 53b95b7a-1658-41ca-ada4-45a0ec722f68
+		summarizeBy: none
+		sourceColumn: terminal_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column type_terminal
+		dataType: string
+		lineageTag: fa6a876f-b1b8-4ba7-a433-39f2e17ad4c0
+		summarizeBy: none
+		sourceColumn: type_terminal
+
+		annotation SummarizationSetBy = Automatic
+
+	column commercant_id
+		dataType: string
+		lineageTag: 7106154f-8721-413c-8e05-edf71e3a5264
+		summarizeBy: none
+		sourceColumn: commercant_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column banque_id
+		dataType: string
+		lineageTag: 959b0eb7-227e-4640-9a58-473092b0d34d
+		summarizeBy: none
+		sourceColumn: banque_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column nom_banque
+		dataType: string
+		lineageTag: 21db2697-fd78-4bc0-8d99-4ec0ec0261fd
+		summarizeBy: none
+		sourceColumn: nom_banque
+
+		annotation SummarizationSetBy = Automatic
+
+	column ville_terminal
+		dataType: string
+		lineageTag: 9996cdab-31e3-45ba-aa8d-0bd52f70a833
+		summarizeBy: none
+		sourceColumn: ville_terminal
+
+		annotation SummarizationSetBy = Automatic
+
+	column modele
+		dataType: string
+		lineageTag: 49a7f7e3-f6b6-44d3-8eaa-e21ba2107a29
+		summarizeBy: none
+		sourceColumn: modele
+
+		annotation SummarizationSetBy = Automatic
+
+	column latitude
+		dataType: double
+		lineageTag: 52d88cb6-6d75-44b8-894a-2cfc53423c3e
+		summarizeBy: sum
+		sourceColumn: latitude
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column longitude
+		dataType: double
+		lineageTag: f27ba1d8-aacf-4ae7-8014-0d53fe6b3e9c
+		summarizeBy: sum
+		sourceColumn: longitude
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column date_installation
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 113e80a8-2d80-4924-802d-702c1827d438
+		summarizeBy: none
+		sourceColumn: date_installation
+
+		variation Variation
+			isDefault
+			relationship: 44a095c7-e728-41bf-8430-e44f6c08c6eb
+			defaultHierarchy: LocalDateTable_a9eca482-cd5e-4367-8c12-55aea8beddb7.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition dim_terminal = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "monetique"),
+				    marts_dim_terminal = Source{[Schema="marts",Item="dim_terminal"]}[Data]
+				in
+				    marts_dim_terminal
+
+	changedProperty = Name
+
+	annotation PBI_ResultType = Table
+

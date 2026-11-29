@@ -1,0 +1,35 @@
+model Model
+	culture: fr-FR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: fr-FR
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["dim_carte","dim_code_reponse","dim_commercant","dim_date","dim_terminal","fct_transactions","dim_client"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table dim_carte
+ref table DateTableTemplate_8e8668da-c04a-4828-b7f9-e3ba499b72a4
+ref table LocalDateTable_acbc8c3f-c21b-4263-b563-3b4c822756a9
+ref table LocalDateTable_8a2a2b05-8324-42ef-9929-f3a348326b65
+ref table dim_code_reponse
+ref table dim_commercant
+ref table LocalDateTable_fcdf488f-bd33-4551-9809-c4d11b07e910
+ref table dim_date
+ref table LocalDateTable_70f6c583-2399-4dd2-a8c0-757b550f0d99
+ref table dim_terminal
+ref table LocalDateTable_a9eca482-cd5e-4367-8c12-55aea8beddb7
+ref table fct_transactions
+ref table LocalDateTable_96c9533a-678a-45ae-bd59-eec8667bc759
+ref table LocalDateTable_1cd2a13e-5846-483a-9f7c-34fcff9aab8c
+ref table dim_client
+ref table LocalDateTable_0495b46b-2e2a-42eb-8d9e-86ba1ca52b23
+ref table LocalDateTable_4ccb3d04-3818-4148-87e1-184bdcb5ec03
+
+ref cultureInfo fr-FR
+
