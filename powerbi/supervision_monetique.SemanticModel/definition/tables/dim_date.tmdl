@@ -1,5 +1,6 @@
 table dim_date
 	lineageTag: f1d15c73-656f-4a86-a264-76c9f02bb861
+	dataCategory: Time
 
 	column date_key
 		dataType: int64
@@ -12,15 +13,11 @@ table dim_date
 
 	column date_jour
 		dataType: dateTime
+		isKey
 		formatString: Long Date
 		lineageTag: 30631c1a-75b4-4ccd-84c7-584f87b742ba
 		summarizeBy: none
 		sourceColumn: date_jour
-
-		variation Variation
-			isDefault
-			relationship: dfcaccd6-c6c1-4bf2-8ec3-01290fa7cd32
-			defaultHierarchy: LocalDateTable_70f6c583-2399-4dd2-a8c0-757b550f0d99.'Hiérarchie de dates'
 
 		annotation SummarizationSetBy = Automatic
 

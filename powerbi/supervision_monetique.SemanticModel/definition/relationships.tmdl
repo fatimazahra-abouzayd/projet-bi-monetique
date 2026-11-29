@@ -13,11 +13,6 @@ relationship 233e9c9b-5de3-42f8-9680-1779976fc8f1
 	fromColumn: dim_commercant.date_affiliation
 	toColumn: LocalDateTable_fcdf488f-bd33-4551-9809-c4d11b07e910.Date
 
-relationship dfcaccd6-c6c1-4bf2-8ec3-01290fa7cd32
-	joinOnDateBehavior: datePartOnly
-	fromColumn: dim_date.date_jour
-	toColumn: LocalDateTable_70f6c583-2399-4dd2-a8c0-757b550f0d99.Date
-
 relationship 44a095c7-e728-41bf-8430-e44f6c08c6eb
 	joinOnDateBehavior: datePartOnly
 	fromColumn: dim_terminal.date_installation

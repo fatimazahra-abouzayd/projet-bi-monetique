@@ -12,9 +12,8 @@ table fct_transactions
 			SUM(fct_transactions[montant_approuve])
 			
 			```
+		formatString: #,0
 		lineageTag: 61c15b82-faa6-408e-a4ae-cc8ffd40a965
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	measure 'Nb fraudes' = ```
 			CALCULATE([Nb transactions], fct_transactions[est_fraude] = TRUE())
@@ -38,6 +37,36 @@ table fct_transactions
 		lineageTag: 78c46341-403f-43ef-9029-36b1445bccbd
 
 		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Montant M-1' = ```
+			CALCULATE([Montant total], DATEADD(dim_date[date_jour], -1, MONTH))
+			
+			```
+		formatString: #,0
+		lineageTag: 10b2a669-f203-4c6b-a4bf-936985e91ec5
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Évolution vs M-1' = ```
+			DIVIDE([Montant total] - [Montant M-1], [Montant M-1])
+			
+			```
+		formatString: 0.0\ %;-0.0\ %;0.0\ %
+		lineageTag: f8520c55-949e-433a-ad6f-a3ddd3ed8a9a
+
+	measure 'Taux de fraude ‰' = ```
+			DIVIDE([Nb fraudes], [Nb transactions]) * 1000
+			
+			```
+		formatString: 0.00\ ‰
+		lineageTag: 408a2b88-7afd-46c5-be67-0609a3179fe4
+
+	measure 'Taux refus technique' = ```
+			DIVIDE(CALCULATE([Nb transactions], dim_code_reponse[famille_reponse] = "Refus technique"), [Nb transactions])
+			
+			```
+		formatString: 0.0\ %;-0.0\ %;0.0\ %
+		lineageTag: 2217e808-946b-490d-9b88-f8990bc43b4e
 
 	column transaction_id
 		dataType: string

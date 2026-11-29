@@ -21,7 +21,6 @@ ref table dim_code_reponse
 ref table dim_commercant
 ref table LocalDateTable_fcdf488f-bd33-4551-9809-c4d11b07e910
 ref table dim_date
-ref table LocalDateTable_70f6c583-2399-4dd2-a8c0-757b550f0d99
 ref table dim_terminal
 ref table LocalDateTable_a9eca482-cd5e-4367-8c12-55aea8beddb7
 ref table fct_transactions

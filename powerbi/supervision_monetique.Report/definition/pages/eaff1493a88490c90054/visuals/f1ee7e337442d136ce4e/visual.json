@@ -52,23 +52,5 @@
       }
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "cc0a45c316c8a787040e",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "fct_transactions"
-              }
-            },
-            "Property": "Montant total"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }
