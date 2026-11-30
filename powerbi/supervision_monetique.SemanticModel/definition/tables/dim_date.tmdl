@@ -119,7 +119,5 @@ table dim_date
 				in
 				    marts_dim_date
 
-	changedProperty = Name
-
 	annotation PBI_ResultType = Table
 

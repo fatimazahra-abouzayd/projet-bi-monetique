@@ -102,7 +102,5 @@ table dim_terminal
 				in
 				    marts_dim_terminal
 
-	changedProperty = Name
-
 	annotation PBI_ResultType = Table
 

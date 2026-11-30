@@ -107,7 +107,5 @@ table dim_client
 				in
 				    marts_dim_client
 
-	changedProperty = Name
-
 	annotation PBI_ResultType = Table
 

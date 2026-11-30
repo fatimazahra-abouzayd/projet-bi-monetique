@@ -51,7 +51,5 @@ table dim_code_reponse
 				in
 				    marts_dim_code_reponse
 
-	changedProperty = Name
-
 	annotation PBI_ResultType = Table
 

@@ -1,6 +1,11 @@
 table dim_carte
 	lineageTag: 1400c349-9ed3-459a-8591-ee9b6429d5b7
 
+	measure Mesure
+		lineageTag: 7838e344-48f1-4e1d-833b-6b18f8224e25
+
+		annotation 43dbc3e8-3a1c-4b6f-9923-b49ff7d6691c = True
+
 	column carte_id
 		dataType: string
 		lineageTag: 36f6c900-7d0a-49d7-9ce0-d70d53dc95b2
@@ -123,8 +128,6 @@ table dim_carte
 				    marts_dim_carte = Source{[Schema="marts",Item="dim_carte"]}[Data]
 				in
 				    marts_dim_carte
-
-	changedProperty = Name
 
 	annotation PBI_ResultType = Table
 

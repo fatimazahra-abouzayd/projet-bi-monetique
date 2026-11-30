@@ -91,7 +91,5 @@ table dim_commercant
 				in
 				    marts_dim_commercant
 
-	changedProperty = Name
-
 	annotation PBI_ResultType = Table
 

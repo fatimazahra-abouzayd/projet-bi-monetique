@@ -68,6 +68,12 @@ table fct_transactions
 		formatString: 0.0\ %;-0.0\ %;0.0\ %
 		lineageTag: 2217e808-946b-490d-9b88-f8990bc43b4e
 
+	measure 'Montant fraudé' = CALCULATE(SUM(fct_transactions[montant]), fct_transactions[est_fraude] = TRUE())
+		formatString: 0
+		lineageTag: b2ce61c5-7835-41bb-b34c-e2ed45bd58b1
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
 	column transaction_id
 		dataType: string
 		lineageTag: 382d0a16-5b26-476f-9821-025d1e2a9a4d
@@ -141,9 +147,9 @@ table fct_transactions
 
 	column heure
 		dataType: int64
-		formatString: 0
+		formatString: 0\ \h
 		lineageTag: 25409851-8340-4d7f-b697-82838f626841
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: heure
 
 		annotation SummarizationSetBy = Automatic
@@ -275,8 +281,6 @@ table fct_transactions
 				    marts_fct_transactions = Source{[Schema="marts",Item="fct_transactions"]}[Data]
 				in
 				    marts_fct_transactions
-
-	changedProperty = Name
 
 	annotation PBI_ResultType = Table
 
